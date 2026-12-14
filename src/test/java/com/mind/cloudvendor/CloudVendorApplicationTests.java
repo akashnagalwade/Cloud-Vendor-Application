@@ -1,10 +1,10 @@
-package com.mindspark.spring_batch;
+package com.mind.cloudvendor;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SpringBatchApplicationTests {
+class CloudVendorApplicationTests {
 
 	@Test
 	void contextLoads() {
