@@ -2,7 +2,7 @@ package com.mind.cloudvendor.controller;
 
 import com.mind.cloudvendor.entity.CloudVendor;
 import com.mind.cloudvendor.service.CloudVendorService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -10,8 +10,11 @@ import java.util.List;
 @RequestMapping("/cloudvendor")
 public class CloudVendorController {
 
-    @Autowired
-    private CloudVendorService cloudVendorService;
+    private final CloudVendorService cloudVendorService;
+
+    public CloudVendorController(CloudVendorService cloudVendorService) {
+        this.cloudVendorService = cloudVendorService;
+    }
 
     @GetMapping("/{vendorId}")
     public CloudVendor getCloudVendorDetails(@PathVariable String vendorId) {
@@ -24,6 +27,7 @@ public class CloudVendorController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public String createCloudVendorDetails(@RequestBody CloudVendor cloudVendor) {
         return cloudVendorService.createCloudVendor(cloudVendor);
     }
